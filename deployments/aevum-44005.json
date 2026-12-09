@@ -7,10 +7,12 @@
   "tUSD8": "0x456569838f1d43009A91ebA4263147Afd7233483",
   "contracts": {
     "PayeeRegistry": {
-      "address": "0x1176b5977a10b74431449013e45d99323d15c4bf"
+      "address": "0x1176b5977a10b74431449013e45d99323d15c4bf",
+      "txHash": "0xa7aed7f0f2448e55488d5b1588fafb324122dc106b6094ebe6905d44877781df"
     },
     "PayWarrant": {
-      "address": "0xa2f776ca82770bc54801e8c4d3c997aba8621ea5"
+      "address": "0xa2f776ca82770bc54801e8c4d3c997aba8621ea5",
+      "txHash": "0x5db15d1b60010e057e48d983aeae92e2d24bcc6e7f1ed1a388d38cecb6def8b7"
     }
   }
 }

@@ -8,6 +8,7 @@ issuance.
 Built for **Aevum Builder Challenge #1** (chain ID 44005), tracks **Confirmation of Payee**
 and **Invoice Payments**.
 
+- Live web app: `https://cunyadasilva.github.io/paywarrant/`
 - Repository: `https://github.com/cunyadasilva/paywarrant`
 - Network: QDay Aevum Testnet, chain ID `44005`
 - Official tUSD8: `0x456569838f1d43009A91ebA4263147Afd7233483`
