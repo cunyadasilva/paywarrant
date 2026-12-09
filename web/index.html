@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayWarrant — verify the payee before the money moves</title>
+  <meta name="description" content="Confirmation-of-Payee and exact-amount tUSD8 settlement on QDay Aevum.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PayWarrant home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>PayWarrant</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#verify">Verify</a>
+      <a href="#registry">Registry</a>
+      <a href="#merchant">Merchant</a>
+      <a href="#docs">Docs</a>
+    </nav>
+    <div class="top-actions">
+      <span class="network-pill" id="networkPill">QDay Aevum · 44005</span>
+      <button class="btn btn-outline" id="connectBtn" type="button">Connect wallet</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Confirmation of Payee · Aevum Testnet</p>
+        <h1>Verify the payee<br><em>before</em> the money moves.</h1>
+        <p class="lede">
+          Invoice fraud starts with a changed bank detail. PayWarrant snapshots a business
+          identity when an invoice is created, re-checks it on-chain at payment time, and
+          releases an exact amount of tUSD8 only when the handle, legal entity, and payout
+          wallet still match.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#verify">Verify an invoice</a>
+          <a class="btn btn-ghost" href="#merchant">Open merchant console</a>
+        </div>
+        <p class="fineprint" id="walletStatus">Read-only mode · connect a wallet to settle</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-head">
+          <span>Live on-chain state</span>
+          <span class="live-dot">live</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-value" id="statPayees">—</span>
+            <span class="stat-label">verified identities</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statInvoices">—</span>
+            <span class="stat-label">invoices issued</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="statSettled">—</span>
+            <span class="stat-label">tUSD8 settled</span>
+          </div>
+        </div>
+        <div class="receipt-spec">
+          <span>On-chain receipt</span>
+          <code id="latestReceipt">waiting for settlement</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="verify">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The payment gate</p>
+          <h2>One invoice. Three checks.</h2>
+        </div>
+        <p class="section-note">
+          The invoice stores the approved identity at creation. The settlement contract
+          re-reads the registry before it moves a single base unit of tUSD8.
+        </p>
+      </div>
+
+      <div class="verify-layout">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Invoice lookup</h3>
+            <div class="inline-form">
+              <label class="sr-only" for="invoiceId">Invoice ID</label>
+              <input id="invoiceId" type="number" min="1" step="1" value="1" inputmode="numeric">
+              <button class="btn btn-solid" id="loadInvoice" type="button">Load</button>
+            </div>
+          </div>
+          <div id="invoiceView" class="invoice-view empty-state">
+            <p>Enter an invoice ID to inspect its Confirmation of Payee gate.</p>
+          </div>
+          <div id="recentInvoices" class="recent-list" aria-label="Recent invoices"></div>
+        </article>
+
+        <article class="panel checks-panel">
+          <div class="panel-head">
+            <h3>Preflight result</h3>
+            <span class="status-badge neutral" id="preflightBadge">No invoice loaded</span>
+          </div>
+          <ul class="check-list" id="checkList">
+            <li class="check-item" data-check="identity">
+              <span class="check-icon"></span>
+              <div><strong>Payee identity</strong><span>Registered ERC-8004-style handle and legal hash.</span></div>
+            </li>
+            <li class="check-item" data-check="payout">
+              <span class="check-icon"></span>
+              <div><strong>Payout wallet</strong><span>Live payout still matches the invoice snapshot.</span></div>
+            </li>
+            <li class="check-item" data-check="status">
+              <span class="check-icon"></span>
+              <div><strong>Settlement state</strong><span>Unpaid, unexpired, and not revoked.</span></div>
+            </li>
+          </ul>
+          <div class="reason-box" id="reasonBox">Load an invoice to run the on-chain check.</div>
+          <button class="btn btn-solid btn-wide" id="payBtn" type="button" disabled>Verify and pay</button>
+          <p class="fineprint">The transaction reverts locally if any check fails. No funds move on a blocked preflight.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="registry">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Identity registry</p>
+          <h2>Payees you can name.</h2>
+        </div>
+        <p class="section-note">
+          Every identity is an ERC-721 token owned by the business. Changing a payout is a
+          visible, timestamped event that freezes every invoice issued under the old profile.
+        </p>
+      </div>
+      <div class="registry-grid" id="registryGrid">
+        <p class="empty-state">Loading identities from Aevum…</p>
+      </div>
+    </section>
+
+    <section class="section merchant-section" id="merchant">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Merchant console</p>
+          <h2>Issue the warrant.</h2>
+        </div>
+        <p class="section-note">
+          Register a business identity, then issue an invoice that snapshots the approved
+          handle, legal entity hash, and payout wallet.
+        </p>
+      </div>
+      <div class="console-grid">
+        <form class="panel form-panel" id="registerForm">
+          <div class="panel-head"><h3>Register a payee identity</h3><span class="mini-tag">ERC-721</span></div>
+          <label>Handle <input name="handle" placeholder="northstar.logistics" required pattern="[a-z0-9._-]{3,48}"></label>
+          <label>Legal entity line <input name="legal" placeholder="Northstar Logistics Ltd | SG | UEN 202412345Z" required></label>
+          <label>Payout wallet <input name="payout" placeholder="0x…" required></label>
+          <label>Metadata URI <input name="uri" placeholder="https://…/northstar.json" required></label>
+          <button class="btn btn-solid" type="submit">Register identity</button>
+          <p class="form-status" data-status></p>
+        </form>
+
+        <form class="panel form-panel" id="invoiceForm">
+          <div class="panel-head"><h3>Issue a protected invoice</h3><span class="mini-tag">tUSD8</span></div>
+          <label>Payee agent ID <input name="agentId" type="number" min="1" step="1" placeholder="1" required></label>
+          <label>Amount in tUSD8 <input name="amount" type="number" min="0.000001" step="0.000001" placeholder="0.01" required></label>
+          <label>Invoice reference <input name="reference" placeholder="INV-2026-0003" required></label>
+          <label>Due in days <input name="days" type="number" min="1" step="1" value="7" required></label>
+          <button class="btn btn-solid" type="submit">Create invoice</button>
+          <p class="form-status" data-status></p>
+        </form>
+
+        <div class="panel receipt-panel">
+          <div class="panel-head"><h3>Last settlement receipt</h3><span class="mini-tag">immutable</span></div>
+          <dl class="receipt-details" id="receiptDetails">
+            <div><dt>Invoice</dt><dd id="receiptInvoice">—</dd></div>
+            <div><dt>Payer</dt><dd id="receiptPayer">—</dd></div>
+            <div><dt>Payout</dt><dd id="receiptPayout">—</dd></div>
+            <div><dt>Amount</dt><dd id="receiptAmount">—</dd></div>
+            <div><dt>Receipt hash</dt><dd><code id="receiptHash">—</code></dd></div>
+            <div><dt>Transaction</dt><dd><a id="receiptTx" href="#" target="_blank" rel="noreferrer">—</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section docs-section" id="docs">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Audit the trust boundary.</h2>
+        </div>
+        <div class="doc-links">
+          <a href="https://github.com/cunyadasilva/paywarrant" target="_blank" rel="noreferrer">GitHub repository</a>
+          <a href="https://explorer-test.qday.info/address/0x1176b5977a10b74431449013e45d99323d15c4bf" target="_blank" rel="noreferrer">Registry contract</a>
+          <a href="https://explorer-test.qday.info/address/0xa2f776ca82770bc54801e8c4d3c997aba8621ea5" target="_blank" rel="noreferrer">Settlement contract</a>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step"><span>01</span><h3>Snapshot</h3><p>The invoice records the payee's handle hash, legal-entity hash, and payout wallet at issuance.</p></div>
+        <div class="step"><span>02</span><h3>Re-verify</h3><p>At payment time, the contract re-reads the live registry. Any change blocks the stale invoice.</p></div>
+        <div class="step"><span>03</span><h3>Settle</h3><p>The payer sends the exact tUSD8 amount. The contract emits a deterministic receipt hash for audit.</p></div>
+        <div class="step"><span>04</span><h3>Prove</h3><p>Anyone can replay the receipt hash and explorer transaction without trusting this interface.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>PayWarrant · built for Aevum Builder Challenge #1</span>
+    <span id="footerNetwork">QDay Aevum Testnet · 44005</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+node_modules/
+artifacts/
+__pycache__/
+*.pyc
+.DS_Store
+deployments/*.local.json

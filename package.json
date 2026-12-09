@@ -1,0 +1,15 @@
+{
+  "name": "paywarrant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Confirmation-of-Payee invoice settlement on QDay Aevum",
+  "license": "MIT",
+  "scripts": {
+    "build": "./scripts/build.sh",
+    "test": "python3 scripts/integration_test.py",
+    "serve": "python3 -m http.server 8080 --directory web"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.1.0"
+  }
+}
