@@ -93,7 +93,7 @@ function setCheck(name, state, note) {
   if (!item) return;
   item.classList.remove("pass", "fail");
   if (state) item.classList.add(state);
-  const label = item.querySelector("div span");
+  const label = item.querySelector("div > span");
   if (label && note) label.textContent = note;
 }
 
