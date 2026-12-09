@@ -180,6 +180,14 @@ def main() -> None:
 
     payer_before = token_balance(account.address)
     payee_before = token_balance(PAYEE_PAYOUT)
+    approval = send(
+        TUSD8,
+        "approve(address,uint256)",
+        ["address", "uint256"],
+        [paywarrant, amount],
+        account,
+    )
+    print("approved tUSD8 tx", approval["transactionHash"])
     receipt = send(paywarrant, "payInvoice(uint256)", ["uint256"], [invoice_id], account)
     print("settled tx", receipt["transactionHash"])
     payer_after = token_balance(account.address)

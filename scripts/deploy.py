@@ -11,6 +11,7 @@ from pathlib import Path
 
 from eth_abi import encode
 from eth_account import Account
+from eth_utils import to_checksum_address
 
 ROOT = Path(__file__).resolve().parent.parent
 RPC = os.environ.get("QDAY_RPC", "https://rpc-test.qday.info")
@@ -60,7 +61,7 @@ def send_contract(account, to: str | None, data: str) -> dict:
         "value": 0,
     }
     if to is not None:
-        tx["to"] = to
+        tx["to"] = to_checksum_address(to)
     call = {"from": account.address, "data": data, "value": "0x0"}
     if to is not None:
         call["to"] = to

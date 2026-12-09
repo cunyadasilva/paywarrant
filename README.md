@@ -44,6 +44,27 @@ PayWarrant adds that missing check at the contract level:
 
 Explorer: `https://explorer-test.qday.info`
 
+## Live end-to-end proof
+
+The integration test ran against the deployed contracts with real tUSD8 on Aevum.
+
+| Step | Transaction |
+| --- | --- |
+| Register payee `northstar.logistics` | `0xc6d79de2fc9933ef79155577c579c76b3b0badc91678bc171f7e0c4ac7487890` |
+| Register payee `acme.treasury` | `0x6707820fc5277347abb23e13a8f05b8d1fa78b5407ab213cfadddb751af176d2` |
+| Create invoice 2 | `0x1b1ac8110ffc0dee40a71c35690e9a0c9dfb9ef70d84a2e3946fddbf7dfd42e3` |
+| Change payout after issuance | `0x79032a24ae1930c5211c80430978127a74696becd9184844f95bb76daa4f1a72` |
+| Restore approved payout | `0x09fa7135c98302bda7c4e2a4a0eb848d205f25585e7a2503c3c5430d5e4be2fd` |
+| Approve 0.01 tUSD8 | `0x918372194ec6b93734ad10f59ea7d762ea95c95e800116b027e10afed7f43609` |
+| Settle invoice 2 | `0x7f484df28b902b080e184bb69802db9a86e103f4f665e7b11f78977cf2257cb1` |
+| Revoke payee | `0xbdae453d92ec90038c1f879d52f49cd1ed37a062c1c2271e6dc2d8615c0867b9` |
+| Reinstate payee | `0x89927d4954e31f2495867e204d577849065cd63eec45e7153adbba5e858b757c` |
+
+Settlement moved exactly `0.01 tUSD8` from the payer to the approved payout wallet.
+Receipt hash: `0x71f7033d62309c84fa998b128a8821e9593985e4a7a4dc38486fbe612f9ab2d0`.
+The integration script also proved that a changed payout, a revoked payee, and a second
+settlement of the same invoice are rejected before any token transfer.
+
 ## Architecture
 
 ```mermaid

@@ -14,5 +14,26 @@
       "address": "0xa2f776ca82770bc54801e8c4d3c997aba8621ea5",
       "txHash": "0x5db15d1b60010e057e48d983aeae92e2d24bcc6e7f1ed1a388d38cecb6def8b7"
     }
+  },
+  "liveProof": {
+    "payees": [
+      {"agentId": 1, "handle": "northstar.logistics", "payout": "0xdd99BF5e4509D289Df2E0819ba4fecf56C10903a"},
+      {"agentId": 2, "handle": "acme.treasury", "payout": "0xe47442960a245258FbF5A591369b01C89aE007DC"}
+    ],
+    "settledInvoice": 2,
+    "settledAmount": "0.01 tUSD8",
+    "receiptHash": "0x71f7033d62309c84fa998b128a8821e9593985e4a7a4dc38486fbe612f9ab2d0",
+    "openInvoiceForDemo": 3,
+    "transactions": {
+      "registerPayee": "0xc6d79de2fc9933ef79155577c579c76b3b0badc91678bc171f7e0c4ac7487890",
+      "registerSecondPayee": "0x6707820fc5277347abb23e13a8f05b8d1fa78b5407ab213cfadddb751af176d2",
+      "createInvoice": "0x1b1ac8110ffc0dee40a71c35690e9a0c9dfb9ef70d84a2e3946fddbf7dfd42e3",
+      "changePayout": "0x79032a24ae1930c5211c80430978127a74696becd9184844f95bb76daa4f1a72",
+      "restorePayout": "0x09fa7135c98302bda7c4e2a4a0eb848d205f25585e7a2503c3c5430d5e4be2fd",
+      "approveTUSD8": "0x918372194ec6b93734ad10f59ea7d762ea95c95e800116b027e10afed7f43609",
+      "settleInvoice": "0x7f484df28b902b080e184bb69802db9a86e103f4f665e7b11f78977cf2257cb1",
+      "revokePayee": "0xbdae453d92ec90038c1f879d52f49cd1ed37a062c1c2271e6dc2d8615c0867b9",
+      "reinstatePayee": "0x89927d4954e31f2495867e204d577849065cd63eec45e7153adbba5e858b757c"
+    }
   }
 }
